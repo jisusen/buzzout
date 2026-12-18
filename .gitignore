@@ -6,6 +6,7 @@ qa-output/
 docs/
 promo/
 *.[mM][dD]
+!/README.md
 *.markdown
 .agents/
 .hermes/
