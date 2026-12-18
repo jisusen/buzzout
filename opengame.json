@@ -1,0 +1,24 @@
+{
+  "title": "BUZZOUT",
+  "kind": "game",
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "leaderboards": [
+    {
+      "key": "kebun_rush",
+      "label": "Kebun Rush solo (ms)",
+      "order": "asc",
+      "min": 120000,
+      "max": 600000
+    },
+    {
+      "key": "pasar_senja",
+      "label": "Pasar Senja solo (ms)",
+      "order": "asc",
+      "min": 120000,
+      "max": 600000
+    }
+  ]
+}
