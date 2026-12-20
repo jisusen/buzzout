@@ -62,6 +62,7 @@ export function boot(ui:(act:(a:string)=>void)=>(s:View)=>void,obstacles:(scene:
   if(a==='solo'||a==='circuit')solo=a==='solo'
  }
  const display=ui(act)
+ steering.mountTouch()
  ghost.root.scale.setScalar(.54)
  addEventListener('keydown',e=>{
   if(mode!=='race'&&e.target instanceof HTMLElement&&e.target.closest('button,summary')&&(e.code==='Enter'||e.code==='Space'))return
@@ -72,7 +73,7 @@ export function boot(ui:(act:(a:string)=>void)=>(s:View)=>void,obstacles:(scene:
   switch(e.code){case 'KeyC':act('camera');break;case 'KeyM':act('mute');break;case 'Escape':act(mode==='pause'?'resume':'pause');break;case 'Enter':act(mode==='pause'?'resume':'start');break}
  })
  document.addEventListener('visibilitychange',()=>{if(document.hidden)act('pause')});addEventListener('blur',()=>{steering.reset();act('pause')})
- function finish(){mode='result';audio.update(0,false);audio.cue('finish');message='';if(!solo){
+ function finish(){steering.reset();mode='result';audio.update(0,false);audio.cue('finish');message='';if(!solo){
    if(!circuitBest||race.time<circuitBest){circuitBest=race.time;try{localStorage.setItem(circuitKey,String(circuitBest))}catch{}}
    return
   }
@@ -119,7 +120,7 @@ export function boot(ui:(act:(a:string)=>void)=>(s:View)=>void,obstacles:(scene:
    rigs.forEach(r=>r.root.visible=false);ghost.root.visible=shield.visible=false
    hero.root.scale.setScalar(mode==='home'?1:.54)
    if(mode==='home'){
-    const {p:pos,q}=frame(23),compact=innerWidth<740
+    const {p:pos,q}=frame(23),compact=innerWidth<740&&!(navigator.maxTouchPoints&&innerWidth>innerHeight)
     place(hero,23,0,.08*Math.sin(clock*2),0,false);hero.root.rotateY(2.18+.24*Math.sin(clock*.65))
     const radius=compact?Math.max(7.25,4.22/camera.aspect):Math.max(3.96,5.75/camera.aspect)
     camera.position.copy(pos).add(offset.set(0,.53,radius).applyQuaternion(q));camera.fov=43;camera.updateProjectionMatrix()

@@ -49,7 +49,7 @@ export function stage(){
   focus.add(offsetBend.set(pov?-r.bank*.85:load.force*.22,0,0).applyQuaternion(view))
   camera.position.copy(eye);camera.lookAt(focus);camera.rotateZ(-load.roll*(pov?.65:1)+Math.sin(t*49)*kick*.018)
   camera.rotateX(.011*kick*Math.cos(t*60)-.012*dive)
-  const fov=(pov?62:51)+dive*3+ground*2+kick*4+Math.min(12,r.speed*.34)+(r.boosting?5:0);camera.fov=T.MathUtils.damp(camera.fov,fov,8,dt);if(snap||Math.abs(lastFov-camera.fov)>.025||Math.abs(camera.projectionMatrix.elements[5]-1/Math.tan(camera.fov*Math.PI/360))>.001){camera.updateProjectionMatrix();lastFov=camera.fov}
+  const fov=(pov?62:51)+Math.max(0,1-camera.aspect)*32+dive*3+ground*2+kick*4+Math.min(12,r.speed*.34)+(r.boosting?5:0);camera.fov=T.MathUtils.damp(camera.fov,fov,8,dt);if(snap||Math.abs(lastFov-camera.fov)>.025||Math.abs(camera.projectionMatrix.elements[5]-1/Math.tan(camera.fov*Math.PI/360))>.001){camera.updateProjectionMatrix();lastFov=camera.fov}
  }
  const origin=new T.Vector3(),offsetBend=new T.Vector3(),paint=ink(renderer,scene,camera)
  function draw(time=0,rush=0,hit=0,market=false){dusk.value=market?1:0;scene.fog!.color.setHex(market?0xf6ac83:0xb5dcdf);sky.position.copy(camera.position);paint(time,rush,hit)}

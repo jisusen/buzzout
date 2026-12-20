@@ -22,3 +22,4 @@ promo/
 !/tests/grid.mjs
 !/tests/balance.mjs
 !/tests/sprint.mjs
+!/tests/touch.mjs

@@ -33,6 +33,8 @@ Near misses, low flight and slipstreaming refill your boost. Try following a riv
 
 ## Controls
 
+**Touchscreens:** Drag the left stick to turn, climb or dive. Hold **Boost** or **Brake** with your right thumb. Tap **Skill** for your mount’s ability or either **Bash** button to shove sideways. The camera icon switches between chase and Rider POV. Landscape gives you a wider view of the course.
+
 | Action | Keyboard | Mouse |
 | :--- | :--- | :--- |
 | Steer and change altitude | `W` `A` `S` `D` or arrow keys | Move |

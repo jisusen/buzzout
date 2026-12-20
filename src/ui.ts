@@ -167,6 +167,7 @@ export function makeUI(act: (action: string) => void): (s: View) => void {
 
   root.innerHTML = `
     <div class="bz-util">
+      <button class="bz-icon-btn pad-camera" data-act="camera" aria-label="Switch camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6h5l2-3h6l2 3h5v15H2Z"/><circle cx="12" cy="13" r="4"/></svg></button>
       <button type="button" class="bz-icon-btn bz-pause-btn" data-act="pause" aria-label="Pause sprint">
         ${ICONS.pause}
         <span>Pause</span>
@@ -270,6 +271,7 @@ export function makeUI(act: (action: string) => void): (s: View) => void {
           <span class="bz-cta-hint">ENTER</span>
         </button>
 
+        <div class="pad-help">Drag left stick to steer. Hold Boost for speed.</div>
         <details class="bz-controls" aria-label="Flight controls"><summary>Flight controls</summary>
           <div class="bz-controls-head">
             <span class="bz-sec-label">Controls</span>
@@ -315,6 +317,16 @@ export function makeUI(act: (action: string) => void): (s: View) => void {
 
     <section class="bz-screen bz-hud" aria-label="Sprint telemetry">
       <div class="route-call" hidden data-role="route-call"><svg width="52" height="32" viewBox="0 0 52 32" aria-hidden="true"><path fill="currentColor" d="M0 1h14l13 15-13 15H0l13-15zm23 0h14l13 15-13 15H23l13-15z"/></svg></div>
+      <div class="pad">
+        <div data-pad="stick" aria-label="Drag to steer"><i></i></div>
+        <div class="pad-actions">
+          <button data-pad="left" aria-label="Bash left">‹ Bash</button>
+          <button data-pad="right" aria-label="Bash right">Bash ›</button>
+          <button data-pad="brake">Brake</button>
+          <button data-pad="special">Skill<small data-role="pad-cd"></small></button>
+          <button data-pad="boost">Boost <span data-role="pad-fuel"></span></button>
+        </div>
+      </div>
       <div class="bz-hud-tl">
         <div class="bz-rank-plate" data-role="rank-plate" data-podium="1">
           <span class="bz-rank-num" data-role="hud-rank">1ST</span>
@@ -545,6 +557,7 @@ export function makeUI(act: (action: string) => void): (s: View) => void {
   })
 
   // Cached element references
+  const padFuel=q('pad-fuel'),padCd=q('pad-cd')
   const muteBtn = q<HTMLButtonElement>('mute-btn')
   const muteIcon = q<HTMLSpanElement>('mute-icon')
   const muteLabel = q<HTMLSpanElement>('mute-label')
@@ -784,6 +797,7 @@ export function makeUI(act: (action: string) => void): (s: View) => void {
       const energyPermille = Math.round(energyRatio * 1000)
       if (energyInt !== prevEnergyInt) {
         prevEnergyInt = energyInt
+        if(navigator.maxTouchPoints)padFuel.textContent = `${energyInt}%`
         fuelPct.textContent = `${energyInt}%`
       }
       if (energyPermille !== prevEnergyPermille) {
@@ -805,6 +819,7 @@ export function makeUI(act: (action: string) => void): (s: View) => void {
       const coolState = s.active>0?'ACTIVE':ready ? 'READY' : `${cd.toFixed(1)}s`
       if (coolState !== prevCoolState) {
         prevCoolState = coolState
+        if(navigator.maxTouchPoints)padCd.textContent = coolState
         abilityState.textContent = coolState
       }
       const chargeRatio = ready ? 1 : clamp01(1 - cd / spec[s.mount].cd)
@@ -905,3 +920,4 @@ export function makeUI(act: (action: string) => void): (s: View) => void {
     }
   }
 }
+import './touch.css'
